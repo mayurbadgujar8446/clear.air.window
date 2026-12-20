@@ -1,0 +1,8 @@
+{
+  "campus": "Pune",
+  "grounds": [
+    {"name":"Deccan Gymkhana Cricket Ground","latitude":18.5150295,"longitude":73.8410826},
+    {"name":"Jawaharlal Nehru Cricket Stadium","latitude":18.502265,"longitude":73.8556715},
+    {"name":"BMCC College Ground","latitude":18.5202167,"longitude":73.8351263}
+  ]
+}
