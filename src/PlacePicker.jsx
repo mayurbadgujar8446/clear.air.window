@@ -4,12 +4,19 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import {displayDistance, parsePoint} from './distance'
 
+export async function readJson(response) {
+  const text = await response.text()
+  let data = null
+  try { data = text ? JSON.parse(text) : null } catch {}
+  if (!response.ok) throw new Error(data?.error || 'Request failed (' + response.status + '). Try again.')
+  if (data == null) throw new Error('Unexpected response from server. Try again.')
+  return data
+}
+
 export async function post(path,body,signal) {
   const response = await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify(body),signal})
-  const data = await response.json()
-  if (!response.ok) throw new Error(data.error || 'Request failed. Try again.')
-  return data
+  return readJson(response)
 }
 
 function SearchField({label,value,onSelect,choices=[],locate,from}) {

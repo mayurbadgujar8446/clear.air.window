@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowRight, ChartNoAxesColumn, Check, ChevronDown, CircleHelp, Clock3, Info, RefreshCw, Wind, X} from 'lucide-react'
-import PlacePicker, {post} from './PlacePicker'
+import PlacePicker, {post, readJson} from './PlacePicker'
 import Nearby from './Nearby'
 import {displayDistance} from './distance'
 import './style.css'
@@ -150,7 +150,7 @@ function App(){
   const refresh=()=>setReload(n=>n+1)
   useEffect(()=>{
     if(mode!=='manual' || to)return
-    fetch('/api/grounds').then(r=>r.json()).then(config=>{
+    fetch('/api/grounds').then(readJson).then(config=>{
       if(!config.grounds?.length) throw new Error()
       setPresets(config.grounds)
       setTo(config.grounds[0])
@@ -170,8 +170,7 @@ function App(){
         let next
         if(standard){
           const response=await fetch('/api/dashboard',{signal})
-          next=await response.json()
-          if(!response.ok) throw new Error(next.error)
+          next=await readJson(response)
         } else {
           const {name,latitude,longitude}=to
           next=await post('/api/place',{name,latitude,longitude},signal)
